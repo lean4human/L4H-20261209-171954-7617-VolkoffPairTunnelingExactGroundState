@@ -24,6 +24,30 @@
           "value": "若该猜想成立，在每个偶数粒子数扇区中，确定精确基态只需求出一个实参数并选定奇偶分支。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound includes N = 4. The finite index includes k = 0 and k = N, and the matrix shifts occur only where their target index exists. The c = 0 difference gives the zero vector.",
+        "correspondence": {
+          "conclusion": "Some choice of c and branch for each admissible N must give a nonzero eigenvector at the smallest real eigenvalue of the complete fixed-N Hamiltonian.",
+          "correspondence": "The Lean factor signs, integer quotient on even N, weighted coefficients and two-step matrix entries reproduce the paper’s coordinates, and IsGroundState compares all eligible eigenvectors.",
+          "definitions": "Equation (20) yields the sum and difference of powers of two quadratic creation-operator polynomials. Appendix A, Eq. (A1), gives the real symmetric matrix in the ordered Dicke basis.",
+          "hypotheses": "The particle count is even and at least four. The parameter c is real, and for each such N the sum and difference branches are both eligible.",
+          "reviewer": "site-review-9VZyk5l9bhZepMgfXI0Jy8KAJRvdKUd9sqQEN2nMtmA",
+          "scope": "This is the positive, fully quantified exact-ground-state conjecture from §V.A. Its ground-state condition ranges over the full sector and its parameters may depend on N.",
+          "source_statement": "The conjecture beginning “We conjecture that for each N ≥ 4” is in §V.A, p. 7 of arXiv:1610.05807v1, in the even-particle setting declared on p. 6."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its coordinates locally. The source correspondence uses Eq. (20), the normalized Dicke basis and Eq. (A1). The separate citation of the later refutation uses its full TrureTuring commit SHA.",
+        "domains": "N is a natural particle count, k ranges over Fin (N+1), coefficients and state vectors are complex, the family parameter and eigenvalues are real, and a Boolean ranges over the two signs.",
+        "evidence": {
+          "audit_sha256": "f191f925c0a1dbb095c3628c3e41402c30c68f286251e4acac4b1063d677e66b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de4633665ea2891b7ebd01d0d76433f3c83579ff36c25bf1dbf8ebc69cfdc36c"
+        },
+        "nonvacuity": "Admissible counts include four and eight. The sum branch has a nonzero x^N coefficient, and the target demands an actual nonzero eigenvector before ordering its eigenvalue against the other eigenvalues.",
+        "preparer": "site-publication-4ec8c7d5e39aa46ce15ebeb3a0106660714b77a1",
+        "reviewer": "site-review-9VZyk5l9bhZepMgfXI0Jy8KAJRvdKUd9sqQEN2nMtmA",
+        "source_sha256": "5cb86e337629dc066c30e43a24562dd64751728019e31739d8c83671009b42da",
+        "target_digest": "c541a2a19caaa0e98c940aab3d80c36c5051cd5d82f3ab8694feaf4268946a33"
+      },
       "source": {
         "authors": [
           "T. J. Volkoff"
@@ -34,7 +58,7 @@
         "revision": "4ec8c7d5e39aa46ce15ebeb3a0106660714b77a1",
         "sha256": "5cb86e337629dc066c30e43a24562dd64751728019e31739d8c83671009b42da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c541a2a19caaa0e98c940aab3d80c36c5051cd5d82f3ab8694feaf4268946a33"
     }
   }

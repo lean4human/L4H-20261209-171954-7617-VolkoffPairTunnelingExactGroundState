@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k = 0 and k = N−2 both indices are in Fin (N+1). Each conditional guard enforces the relevant bound before using the natural subtractions.",
+      "clause": "dicke-hamiltonian",
+      "conclusion": "The two symmetric entries linking k and k+2 have the same square-root value. The conditional definition sets every other entry to zero.",
+      "definitions": "The index k denotes mode 1 occupation in the ordered Dicke basis |N−k,k⟩. A1 supplies the two-step coefficients for the positive pair-tunneling operator and its adjoint.",
+      "dependencies": "The coordinate model uses Mathlib finite matrices, natural arithmetic and the real square root, then casts the real entries to the complex scalar field.",
+      "hypotheses": "The matrix uses two number-conserving bosonic modes. Its definition is available for every natural N, and the conjecture uses the even sectors beginning at four.",
+      "nonvacuity": "At the first permitted N = 4, the entry joining k = 0 and k = 2 is strictly positive, so this is a nontrivial matrix instance.",
+      "quantifiers": "For a fixed particle count N, the two matrix indices independently run from zero through N.",
+      "scope_and_credit": "Volkoff gives the basis and recurrence in Appendix A, Eq. (A1), p. 12. The frozen coordinate definition follows the cited pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 4 the exponent is 2. At c = 0 the two factors coincide, so the difference vanishes and the later nonzero test excludes it.",
+      "clause": "ansatz-polynomial",
+      "conclusion": "The polynomial equals the unnormalized operator numerator of the ansatz after replacing the two commuting creation operators by x and y.",
+      "definitions": "Lean sets X 0 to x and X 1 to y. The factor parameter false selects +2icxy and true selects −2icxy. The outer Boolean chooses the sum or the difference of the powers.",
+      "dependencies": "Mathlib supplies complex coefficients and multivariate polynomials. The correspondence uses commutation of the two mode-creation operators.",
+      "hypotheses": "The source sets M = N/2 for even N and c real. Thus the Lean natural quotient N / 2 is exactly the exponent in Eq. (20).",
+      "nonvacuity": "The sum always has coefficient 2 on x^N in the admissible sectors, so the two-branch family contains nonzero vectors.",
+      "quantifiers": "At each admissible N the conjecture allows an independently chosen real c and either of the two signs.",
+      "scope_and_credit": "The ansatz and real parameter are due to Volkoff, §V.A, Eq. (20), p. 6. The algebraic transcription follows the pinned TrureTuring definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 and k = N one exponent is zero and the corresponding factorial is 0! = 1. The finite index keeps N−k in range.",
+      "clause": "fock-coordinates",
+      "conclusion": "The coefficient extraction times the positive factorial weight recovers the unnormalized Dicke amplitude of Eq. (20) at each k.",
+      "definitions": "The two Finsupp exponents select x^(N−k)y^k. Acting on the vacuum, this creation-operator monomial gives the normalized Dicke vector times the square root of (N−k)!k!.",
+      "dependencies": "The frozen Lean coordinates use Mathlib coefficient extraction, finitely supported exponent functions, factorial and Real.sqrt.",
+      "hypotheses": "The basis uses the standard normalized number vectors. Removing the scalar normalization preserves a ray whenever the resulting vector is nonzero.",
+      "nonvacuity": "Each factorial weight is strictly positive, so coefficient weighting preserves nonzero coefficient vectors and cannot manufacture a nonzero vector from the zero polynomial.",
+      "quantifiers": "Every k in Fin (N+1) gives one complex coordinate, including both endpoints of the ordered Dicke basis.",
+      "scope_and_credit": "The factorial conversion expands Volkoff’s creation operators on the vacuum in Eq. (20). TrureTuring supplies the cited coordinate definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses admit N = 4, 6 and 8. They omit smaller counts and odd counts. The congruence class used for numerical plots imposes no additional hypothesis.",
+      "clause": "quantified-domain",
+      "conclusion": "The frozen statement retains the positive universal-existential conjecture, with the chosen branch and real parameter required to produce an exact ground state.",
+      "definitions": "The even natural particle count is expressed by Even N. The two sign values are encoded by Bool and the parameter type is ℝ.",
+      "dependencies": "The domain restrictions use Mathlib natural numbers, divisibility by two through Even, the real field and the Boolean sign encoding.",
+      "hypotheses": "The particle-number context is the even sector in §V.A p. 6, with the inclusive lower bound four from the conjecture on p. 7.",
+      "nonvacuity": "N = 4 satisfies both antecedents and Volkoff gives an exact example there. A single admissible N with neither branch succeeding refutes the universal statement.",
+      "quantifiers": "The binder order is every natural N satisfying Even N and 4 ≤ N, followed by existential choices of c and sign for that N.",
+      "scope_and_credit": "The quantifier is Volkoff’s conjecture in §V.A, pp. 6–7. The N = 4 case reported there is a special case and the later N = 8 refutation is due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When c = 0, the difference branch is zero and fails the nonzero conjunct even though the zero vector obeys the vector equation.",
+      "clause": "nonzero-eigenvector",
+      "conclusion": "The matrix equation must hold in every coordinate of the full vector. Exactness requires this equation and the separate minimum condition.",
+      "definitions": "The eigenvector condition is H.mulVec v = (eigen : ℂ) • v, together with the condition v ≠ 0. The same nonzero condition occurs twice in the unfolded target.",
+      "dependencies": "This clause uses the frozen ansatz amplitude, finite complex matrix action and the inclusion of the real scalar into the complex field.",
+      "hypotheses": "A nonzero unnormalized ansatz represents a normalized state after rescaling. The real eigenvalue is appropriate because the matrix is real symmetric and hence Hermitian.",
+      "nonvacuity": "The explicit nonzero conjunct rules out the automatic equation for the zero vector, leaving a genuine eigenvector obligation.",
+      "quantifiers": "After choosing c and the branch for an admissible N, the target asks for a real eigenvalue belonging to the resulting vector.",
+      "scope_and_credit": "Volkoff uses exact ground states in §V.A, p. 7, and spells out the full eigenvector recurrence in Appendix A, Eq. (A1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parity supports are allowed for competitors, and the non-strict comparison allows equal-energy eigenvectors.",
+      "clause": "full-sector-minimum",
+      "conclusion": "The witnessing eigenvalue is a minimum over the entire fixed-N sector and may equal another eigenvalue when there is a tie.",
+      "definitions": "The comparison uses Fin (N+1) → ℂ for the competing eigenvectors. The least-eigenvalue condition is eigen ≤ μ.",
+      "dependencies": "The comparison uses the same matrix as the eigen-equation, the full finite complex vector space and the order on real eigenvalues.",
+      "hypotheses": "Every real competitor must satisfy both w ≠ 0 and the same Hamiltonian eigen-equation. The real symmetric matrix has real spectrum.",
+      "nonvacuity": "The candidate itself supplies a nonzero eigenvector and real eigenvalue, so the ordered eigenvalue set is inhabited whenever the candidate meets its eigen-equation.",
+      "quantifiers": "The witnessing eigenvalue is compared with every real μ admitting a nonzero complex eigenvector w in the same full sector.",
+      "scope_and_credit": "Full-sector ground-state exactness is the requirement in Volkoff’s conjecture on p. 7. TrureTuring refutes it at N = 8 in the pinned declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de4633665ea2891b7ebd01d0d76433f3c83579ff36c25bf1dbf8ebc69cfdc36c",
+  "repository": "lean4human/L4H-20261209-171954-7617-VolkoffPairTunnelingExactGroundState",
+  "reviewer_operation": "site-review-9VZyk5l9bhZepMgfXI0Jy8KAJRvdKUd9sqQEN2nMtmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the Dicke basis and the positive pair-tunneling matrix in Eq. (A1), both Eq. (20) branches and the factorial normalization of their coefficients, the even-particle domain and witness order from §V.A, and the nonzero eigenvector equation and least-eigenvalue comparison across the full sector. The frozen statement and Lean target retain all of these obligations. The conjecture belongs to Volkoff, and the later pinned refutation is credited to TrureTuring.",
+  "source_digest": "5cb86e337629dc066c30e43a24562dd64751728019e31739d8c83671009b42da",
+  "target_id": "proposition"
+}
