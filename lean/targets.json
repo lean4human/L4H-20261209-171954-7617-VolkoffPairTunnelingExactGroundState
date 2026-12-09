@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171954-7617-VolkoffPairTunnelingExactGroundState",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the fixed-$N$ sector of two bosonic modes, use the ordered Dicke basis $(|N-k,k\\rangle)_{k=0}^N$. Let $H_N$ be the matrix of $(a_0^\\dagger)^2 a_1^2+(a_1^\\dagger)^2 a_0^2$, where $a_j^\\dagger$ and $a_j$ are the creation and annihilation operators for mode $j$. Its entries are\n$$\n(H_N)_{k,k+2}=(H_N)_{k+2,k}=\\sqrt{(N-k-1)(N-k)(k+1)(k+2)} \\qquad (0\\le k\\le N-2),\n$$\nwith all other entries zero.\n\nFor a real parameter $c$ and a sign $s\\in\\{+1,-1\\}$, put\n$$\nP_{N,c,s}(x,y)=(x^2+2icxy-y^2)^{N/2}+s(x^2-2icxy-y^2)^{N/2},\n$$\nwhere $i^2=-1$. The unnormalized vector of Eq. (20) has coordinates\n$$\nv_{N,c,s}(k)=\\sqrt{(N-k)!\\,k!}\\,[x^{N-k}y^k]P_{N,c,s}(x,y) \\qquad (0\\le k\\le N).\n$$\n\nIs it true that for every even integer $N\\ge 4$ there exist $c\\in\\mathbb{R}$ and $s\\in\\{+1,-1\\}$ for which $v_{N,c,s}$ is nonzero and is an exact ground-state eigenvector of $H_N$? In other words, there must be a real $\\lambda$ with $H_Nv_{N,c,s}=\\lambda v_{N,c,s}$ and $\\lambda\\le\\mu$ for every real eigenvalue $\\mu$ of $H_N$ on the full fixed-$N$ sector.",
+          "title": "Volkoff's conjecture on exact pair-tunneling ground states",
+          "value": "An exact representation would reduce finding the ground state in each even sector to determining one real parameter and choosing a parity branch."
+        },
+        "zh": {
+          "statement": "在两个玻色模式的固定 $N$ 粒子数扇区中，采用有序 Dicke 基 $(|N-k,k\\rangle)_{k=0}^N$。记成对隧穿算符 $(a_0^\\dagger)^2 a_1^2+(a_1^\\dagger)^2 a_0^2$ 的矩阵为 $H_N$，其中 $a_j^\\dagger$ 和 $a_j$ 分别是模式 $j$ 的产生算符和湮灭算符。矩阵元为\n$$\n(H_N)_{k,k+2}=(H_N)_{k+2,k}=\\sqrt{(N-k-1)(N-k)(k+1)(k+2)} \\qquad (0\\le k\\le N-2),\n$$\n其余矩阵元均为零。\n\n给定实参数 $c$ 和符号 $s\\in\\{+1,-1\\}$，定义\n$$\nP_{N,c,s}(x,y)=(x^2+2icxy-y^2)^{N/2}+s(x^2-2icxy-y^2)^{N/2},\n$$\n其中 $i^2=-1$。原文公式 (20) 的未归一化向量的坐标为\n$$\nv_{N,c,s}(k)=\\sqrt{(N-k)!\\,k!}\\,[x^{N-k}y^k]P_{N,c,s}(x,y) \\qquad (0\\le k\\le N).\n$$\n\n是否对每个偶整数 $N\\ge 4$，都存在 $c\\in\\mathbb{R}$ 和 $s\\in\\{+1,-1\\}$，使 $v_{N,c,s}$ 非零且为 $H_N$ 的精确基态本征向量？也就是说，存在实数 $\\lambda$ 使 $H_Nv_{N,c,s}=\\lambda v_{N,c,s}$，且对完整固定 $N$ 粒子数扇区中 $H_N$ 的每个实本征值 $\\mu$，都有 $\\lambda\\le\\mu$。",
+          "title": "Volkoff 的双模成对隧穿精确基态猜想",
+          "value": "若该猜想成立，在每个偶数粒子数扇区中，确定精确基态只需求出一个实参数并选定奇偶分支。"
+        }
+      },
+      "source": {
+        "authors": [
+          "T. J. Volkoff"
+        ],
+        "locator": "Section V.A, p. 7, the sentence beginning “We conjecture that for each N ≥ 4”. The even-particle setting and the ansatz are on p. 6 at Eq. (20). The matrix coefficients are specified by Eq. (A1) in Appendix A, p. 12.",
+        "path": "README.md",
+        "prior_credit": "T. J. Volkoff posed the conjecture in Section V.A, gave an exact sum-branch ground state at N = 4, and reported numerical fidelities for larger particle numbers in Fig. 2.",
+        "revision": "4ec8c7d5e39aa46ce15ebeb3a0106660714b77a1",
+        "sha256": "5cb86e337629dc066c30e43a24562dd64751728019e31739d8c83671009b42da"
+      },
+      "state": "preparing",
+      "target_digest": "c541a2a19caaa0e98c940aab3d80c36c5051cd5d82f3ab8694feaf4268946a33"
+    }
+  }
 }
